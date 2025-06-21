@@ -67,7 +67,7 @@ int main(int argc, char** argv)
         copy_audio_buffer(&ud, temp_samples);
         create_samples(smoothed_samples, input_samples, temp_samples);
 
-        SDL_SetRenderDrawColor(renderer, 0, 20, 0, 255);
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
 
         int first_color[3] = {255, 0, 0};
