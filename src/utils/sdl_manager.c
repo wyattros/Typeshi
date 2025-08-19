@@ -1,10 +1,10 @@
 #include "audio_processing.h"
 #include <SDL2/SDL.h>
-#include <SDL2/SDL_image.h>
+#include <stdio.h>
 
 int sdl_init()
 {
-    if(SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO) != 0)
+    if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO) != 0)
     {
         printf("Could not initialize SDL.\n %s\n", SDL_GetError());
         return 1;
@@ -17,7 +17,14 @@ int sdl_init()
 int sdl_quit(AudioData* ad, SDL_Renderer* renderer, SDL_Window* window)
 {
     SDL_CloseAudio();
-    SDL_FreeWAV(ad->buffer);
+
+    if (ad && ad->buffer) {
+        if (ad->buffer_from_loadwav)
+            SDL_FreeWAV(ad->buffer);
+        else
+            SDL_free(ad->buffer);
+    }
+
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
